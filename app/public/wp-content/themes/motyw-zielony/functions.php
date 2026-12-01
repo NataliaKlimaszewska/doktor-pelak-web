@@ -1,16 +1,24 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-add_action('wp_enqueue_scripts', function () {
-    wp_enqueue_style(
-            'pelak-fonts',
-            'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap',
-            [],
-            null
-    );
-    wp_enqueue_style('pelak-style', get_stylesheet_uri(), ['pelak-fonts'], wp_get_theme()->get('Version'));
-});
 
+
+add_action('wp_enqueue_scripts', function () {
+
+    wp_dequeue_style('pelak-style');
+    wp_deregister_style('pelak-style');
+
+    $css_path = get_stylesheet_directory() . '/style.css';
+    $css_uri  = get_stylesheet_directory_uri() . '/style.css';
+
+    wp_enqueue_style(
+            'pelak-style-debug',
+            $css_uri,
+            [],
+            time()
+    );
+
+}, 999);
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
